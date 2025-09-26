@@ -1,0 +1,32 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+
+data = pd.read_csv('titanic.csv')
+
+data['family size'] = data['sibsp'] + data['parch'] + 1
+
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+fig.suptitle('Titanic Data - Simple EDA', fontsize=14)
+
+
+sns.heatmap(data.isna(), cbar=False, cmap='magma', ax=axes[0, 0])
+axes[0, 0].set_title('Missing Data')
+
+
+sns.countplot(x='embarked', hue='pclass', data=data, ax=axes[1, 0])
+axes[1, 0].set_title('Embarked vs Pclass')
+
+
+sns.histplot(data['family size'], bins=8, kde=True, ax=axes[1, 1])
+axes[1, 1].set_title('Family Size Distribution')
+
+
+axes[0, 1].axis('off')
+
+
+plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+plt.show()
